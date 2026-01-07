@@ -1,0 +1,76 @@
+:root{
+  --bg1:#ff9a9e;
+  --bg2:#fad0c4;
+  --accent:#ff6b81;
+  --card:#ffffff;
+  --text:#2b2b2b;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.site-header{padding:18px 0}
+.brand{font-family:'Playfair Display',serif;margin:0;font-size:1.25rem;color:rgba(0,0,0,0.6)}
+.container{padding:48px 20px;text-align:center}
+.hero{font-family:'Playfair Display',serif;font-size:2.25rem;margin:0 0 18px}
+.card{background:var(--card);padding:28px;border-radius:16px;max-width:680px;margin:0 auto 24px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.message{margin:0 0 18px;font-size:1.05rem;color:var(--text)}
+.actions{display:flex;justify-content:center}
+button{
+  background:var(--accent);color:white;border:none;padding:12px 20px;font-size:1rem;border-radius:999px;cursor:pointer;transition:transform .18s ease,opacity .18s ease;box-shadow:0 6px 14px rgba(255,107,129,0.16);
+}
+button:focus{outline:3px solid rgba(255,107,129,0.18);outline-offset:3px}
+button:hover{transform:translateY(-3px)}
+button.sent{transform:scale(.98);opacity:.9}
+.small{color:rgba(0,0,0,0.6);margin-top:10px}
+.site-footer{padding:18px 0;margin-top:36px;color:rgba(0,0,0,0.55)}
+.contrast-link{color:var(--text);text-decoration:underline}
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+@media (min-width:720px){
+  .hero{font-size:3rem}
+  .card{padding:36px}
+}
+
+/* small floating heart effect */
+.heart-float{position:relative}
+.heart-float::after{content:'❤️';position:absolute;right:-10px;top:-10px;animation:floatUp 1.2s ease forwards}
+@keyframes floatUp{0%{transform:translateY(0) scale(0.9);opacity:1}100%{transform:translateY(-42px) scale(1.05);opacity:0}}
+
+/* animated background and hero pulse */
+body{
+  background-size:400% 400%;
+  animation:gradientShift 12s ease infinite;
+}
+@keyframes gradientShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.hero{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.03)}
+}
+
+/* confetti hearts (created by JS) */
+.confetti-heart{
+  position:fixed;pointer-events:none;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%) rotate(0deg);font-size:18px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.12));animation:confettiRise 2s cubic-bezier(.15,.9,.22,1) forwards;
+}
+@keyframes confettiRise{
+  0%{opacity:1;transform:translateY(0) scale(0.9) rotate(0deg)}
+  100%{opacity:0;transform:translateY(-220px) scale(1.15) rotate(420deg)}
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+  body, .hero, .heart-float::after, .confetti-heart{animation:none!important}
+}
